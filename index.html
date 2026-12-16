@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>하루 메신저</title>
+<script>document.documentElement.classList.add("js",...(matchMedia("(prefers-reduced-motion:reduce)").matches?["calm"]:[]))</script>
 <meta name="description" content="대화에서 약속과 할 일을 챙겨 주는 메신저, 하루">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ccdac7">
+<meta name="theme-color" content="#f1f3e8">
 <link rel="icon" href="icon.png">
 <style>
-:root{color-scheme:light;--wall:#ccdac7;--mist:#e4ecdf;--paper:#f8f6ee;--card:#fffefa;--ink:#23301f;--muted:#4f5a4a;--line:#d9dccd;--deep:#35502f;--mine:#cfe0c8;--clay:#e08a66}
+:root{color-scheme:light;--wall:#f1f3e8;--mist:#e3f2d6;--paper:#fffdf6;--card:#fffefa;--peach:#ffe1cf;--butter:#ffeebd;--mint:#daf1cf;--pop:cubic-bezier(.34,1.56,.64,1);--ink:#23301f;--muted:#4f5a4a;--line:#d9dccd;--deep:#2f6b3a;--mine:#cdeabf;--clay:#f2926a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -27,16 +28,39 @@ header{position:absolute;left:0;right:0;z-index:1}
 header .in{display:flex;align-items:center;gap:10px;height:72px;font-weight:700;font-size:20px}
 header img{width:36px;height:36px}
 header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
-.btn{display:inline-block;border:0;border-radius:14px;background:var(--deep);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1.4;padding:15px 26px;text-decoration:none;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1)}
-.btn:active{transform:scale(.97)}
-.btn.light{background:var(--card);color:var(--ink)}
-.btn[aria-disabled=true]{cursor:default;background:#5f7659}.btn.light[aria-disabled=true]{background:#f1f4ec;color:var(--muted)}
+/* 점토처럼 도톰하고, 누르면 말랑하게 눌렸다 돌아옵니다 */
+.btn{display:inline-block;border:0;border-radius:22px;background:var(--deep);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1.4;padding:16px 28px;text-decoration:none;cursor:pointer;box-shadow:inset 0 3px 4px #ffffff4d,inset 0 -5px 7px #00000026,0 8px 16px -8px #2f6b3a80;transition:transform .55s cubic-bezier(.3,2.6,.5,1);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.btn:active{transform:scale(1.07,.84);transition:transform .09s ease-out}
+.btn.light{background:var(--card);color:var(--ink);box-shadow:inset 0 3px 4px #fff,inset 0 -5px 7px #7a8a6a2e,0 8px 16px -8px #5c6b4b66}
+.btn[aria-disabled=true]{background:#4f7a56}.btn.light[aria-disabled=true]{background:var(--card);color:var(--muted)}
 .hero{background:linear-gradient(var(--wall) 82%,var(--mist));text-align:center;padding-top:104px;overflow:hidden}
 .hero .in{position:relative;z-index:1}
 .hero p{font-size:clamp(17px,2vw,20px);margin:14px 0 22px}
+.hero #size{font-size:15px;margin:16px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.scene{display:block;width:min(1500px,100%);height:auto;margin:0 auto;aspect-ratio:2400/1000;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
-.show{background:var(--mist);padding:72px 0 110px}
+.scene{position:relative;width:min(1500px,100%);margin:-18px auto 0;aspect-ratio:2400/1000}
+.scene img{display:block;width:100%;height:100%;pointer-events:none}
+.stage{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.bit{position:absolute;will-change:transform}
+/* 외눈이의 그림자: 벽, 바닥, 발밑 세 장이 몸과 함께 움직입니다 */
+.hold{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none}
+#wall{top:0;height:69%}#floor{top:69%;height:8.5%}
+#wall img{position:absolute;left:45.833%;top:47.826%;width:29.167%;height:65.217%;transform-origin:22% 80%;will-change:transform}
+#floor img{position:absolute;left:40%;top:0;width:30.833%;height:100%;transform-origin:35% 45%;will-change:transform}
+#foot{left:44.9%;top:71.1%;width:11.6%;height:5.2%;border-radius:50%;background:radial-gradient(closest-side,#4a4224b0 0 45%,#4a42246b 70%,transparent);pointer-events:none}
+#bubble{left:22.75%;top:26.6%;width:13.958%;height:24.3%}
+#cal{left:62.292%;top:39.4%;width:12.5%;height:35%;transform-origin:50% 96%}
+#pal{left:39.5%;top:27.3%;width:21%;height:48%;transform-origin:56% 97%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:45%}
+#eye{left:31.55%;top:13.96%;width:36.9%;height:33.96%}
+#glint{left:54%;top:15%;width:29%;height:32%;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff 45%,#e6ece0)}
+.bead{left:0;top:0;width:2.7%;aspect-ratio:1;margin:-1.35% 0 0 -1.35%;visibility:hidden}
+.bead i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 17%,#fff6d8 0 13%,transparent 15%),radial-gradient(circle at 22% 70%,#fff6d8 0 11%,transparent 13%),radial-gradient(circle at 78% 70%,#fff6d8 0 11%,transparent 13%),#ffc94f}
+.bead::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffffa6,transparent 38%),radial-gradient(circle at 40% 32%,transparent 45%,#b0660052 100%)}
+.drop{left:0;top:0;width:3%;aspect-ratio:3;margin:-.5% 0 0 -1.5%;border-radius:50%;background:radial-gradient(closest-side,#6b5a2a66,transparent);visibility:hidden}
+#ring{left:70.2%;top:62.4%;width:3.4%;aspect-ratio:1;margin:-1.7% 0 0 -1.7%;border-radius:32%;border:3px solid #ffc94f;opacity:0}
+#ring.go{animation:ring .55s ease-out}
+@keyframes ring{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.3)}}
+.show{background:var(--mist);padding:72px 0 110px;overflow:hidden}
 .show .in{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
 .phones{position:relative;height:610px}
 .ph{position:absolute;width:290px;height:540px;background:var(--paper);border:8px solid var(--ink);border-radius:42px;padding:24px 15px;font-size:15px;line-height:1.45;box-shadow:0 24px 40px -18px #35502f66}
@@ -45,13 +69,23 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 .ph b{display:block}
 .ph>b{font-size:17px;padding:0 4px 14px}
 .m{width:fit-content;max-width:85%;padding:10px 14px;border-radius:18px;background:#fff;margin-bottom:9px}
+.ph:first-child{padding-right:30px}
+.m,.plan{box-shadow:0 2px 8px #5c6b4b24}
 .me{margin-left:auto;background:var(--mine)}
 .plan{background:#fff;border-radius:18px;padding:13px 16px;margin-bottom:10px}
 .plan small{color:var(--muted);font-size:13px}
-.plan.on{box-shadow:inset 0 0 0 2px var(--clay)}
+.plan.on{background:var(--peach)}
+/* 화면에 들어오면 .go 가 붙습니다. 스크립트가 없으면 처음부터 보입니다 */
+.js .pop{opacity:0}
+.js .go .pop{animation:pop .6s var(--pop) var(--d,0s) both}
+.js .go .up{animation-name:up}
+@keyframes pop{from{opacity:0;transform:translateY(46px) scale(.55) rotate(-5deg)}45%{opacity:1}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(34px) scale(.86)}50%{opacity:1}to{opacity:1;transform:none}}
 section{padding:80px 0}
 section+section{border-top:1px solid var(--line)}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.three>div{border-radius:30px;padding:30px 28px 22px;background:var(--peach);box-shadow:inset 0 4px 6px #ffffffb3,inset 0 -7px 10px #8a5a2a1a,0 16px 26px -18px #8a5a2a66}
+.three>div:nth-child(2){background:var(--butter)}.three>div:nth-child(3){background:var(--mint)}.three h3{font-size:22px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 ol{margin:0;padding-left:24px}li{margin-bottom:10px}
 details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0}
@@ -66,16 +100,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 .code button{border:0;background:none;color:var(--deep);font:inherit;font-size:16px;text-decoration:underline;padding:9px 16px;cursor:pointer}
 .invite .btn{display:block;width:100%;margin-bottom:10px}
 .invite ol{text-align:left;margin:18px 0}
-@media(max-width:860px){.show .in,.three,.two{grid-template-columns:1fr}.three{gap:24px}section,.show{padding:56px 0}
-.scene{width:150%;margin:0 -25%}.phones{height:560px;max-width:420px;width:100%;margin:0 auto}.ph{width:228px;height:450px;font-size:14px;padding:20px 12px}.ph:first-child{left:0}.ph:last-child{right:0;top:96px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:860px){.show .in,.three,.two{grid-template-columns:1fr}section,.show{padding:56px 0}
+.scene{width:168%;margin:-8px -34% 0}.three{gap:16px}.phones{height:665px;max-width:420px;width:100%;margin:0 auto}.ph{width:228px;height:450px;font-size:14px;padding:20px 12px}.ph:first-child{left:0}.ph:last-child{right:0;top:262px;height:375px}}
+/* 기기에서 움직임을 꺼 둔 사람에게는 멈춘 화면과, 직접 켜는 단추를 보입니다 */
+.calm{scroll-behavior:auto}.calm .btn,.calm .btn:active{transition:none;transform:none}.calm.js .pop{opacity:1;animation:none}
+#wake{display:none}.calm #wake{display:block;width:fit-content;margin:0 auto 22px;border:0;background:none;color:var(--deep);font:inherit;font-size:16px;text-decoration:underline;padding:10px 16px;cursor:pointer}
 </style>
 </head>
 <body>
 <header><div class="in"><img src="icon.png" alt="">하루<a href="#install" id="how">설치 방법</a></div></header>
 
 <main id="invite" class="invite" hidden><div class="in">
-  <img src="shelf-small.webp" alt="" width="1000" height="500">
+  <img src="invite.webp" alt="" width="1000" height="500">
   <h1>친구가 하루로<br>초대했습니다</h1>
   <div class="code"><span class="muted">초대 번호</span><strong id="code"></strong><button type="button" id="copy">번호 복사</button></div>
   <div id="first">
@@ -84,6 +120,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
   </div>
   <div id="get" hidden>
     <a class="btn" id="apk">하루 설치하기</a>
+    <a class="btn" id="exe" hidden>Windows PC용 받기</a>
     <button type="button" class="btn light" id="again">설치했습니다 · 하루 열기</button>
     <p class="muted" id="tip">하루를 열면 초대 번호가 자동으로 적힙니다.</p>
   </div>
@@ -98,8 +135,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
     <h1>놓친 것 없는 하루</h1>
     <p>대화에서 약속과 할 일을 찾아 챙겨 주는 메신저입니다.</p>
     <div class="row"><a class="btn" data-get="apk">안드로이드 폰</a><a class="btn light" data-get="exe">Windows PC</a></div>
+    <p class="muted" id="size" hidden>무료 시험판입니다. 파일은 각각 약 21MB입니다.</p>
   </div>
-  <img class="scene" src="shelf.webp" width="2400" height="1000" alt="점토로 만든 선반 위에서 하루 캐릭터가 웃고 있고, 왼쪽 말풍선이 오른쪽 달력으로 이어지는 모습">
+  <div class="scene" id="scene">
+    <img class="stage" src="stage.webp" width="2400" height="1000" alt="점토 선반 위에서 외눈이 하루가 웃고 있고, 왼쪽 말풍선에서 나온 구슬이 오른쪽 달력으로 굴러가는 모습">
+    <div class="hold" id="wall"><img src="shade-wall.webp" alt=""></div>
+    <div class="hold" id="floor"><img src="shade-floor.webp" alt=""></div>
+    <div class="bit" id="foot"></div>
+    <div class="bit" id="bubble"><img src="bubble.webp" alt=""></div>
+    <div class="bit" id="cal"><img src="calendar.webp" alt=""></div>
+    <div class="bit" id="ring"></div>
+    <button type="button" class="bit" id="pal" aria-label="외눈이 눌러 보기"><img src="body.webp" alt="" draggable="false"><span class="bit" id="eye"><img src="eye.webp" alt="" draggable="false"><span class="bit" id="glint"></span></span></button>
+    <div class="bit drop"></div><div class="bit drop"></div>
+    <div class="bit bead"><i></i></div><div class="bit bead"><i></i></div>
+  </div>
+  <button type="button" id="wake">움직임 켜기</button>
 </div>
 <div class="show"><div class="in">
   <div>
@@ -107,17 +157,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
     <p>쓰던 메신저와 같은 손동작으로 대화합니다. 대화 속 일정과 답장할 글은 비서 탭에 모입니다.</p>
     <p class="muted">시험 중인 메신저입니다. 아이폰은 아직 쓸 수 없습니다.</p>
   </div>
-  <div class="phones" role="img" aria-label="왼쪽은 약속을 잡는 대화방, 오른쪽은 그 약속이 일정으로 모인 비서 탭">
-    <div class="ph"><b>바다</b><div class="m">내일 3시에 회의실에서 볼까요?</div><div class="m me">네, 좋아요.</div><div class="m me">자료 챙겨 갈게요.</div><div class="m">고마워요. 내일 봬요!</div></div>
-    <div class="ph"><b>비서</b><div class="plan on"><b>내일 오후 3시 · 회의</b><small>바다 님과의 대화에서</small></div><div class="plan"><b>금요일 · 자료 보내기</b><small>구름 님과의 대화에서</small></div><div class="plan"><b>답장할 대화 2개</b><small>눌러서 보기</small></div></div>
+  <div class="phones see" role="img" aria-label="왼쪽은 약속을 잡는 대화방, 오른쪽은 그 약속이 일정으로 모인 비서 탭">
+    <div class="ph"><b>바다</b><div class="m pop up" style="--d:.25s">내일 3시에 회의실에서 볼까요?</div><div class="m me pop up" style="--d:1s">네, 좋아요.</div><div class="m me pop up" style="--d:1.7s">자료 챙겨 갈게요.</div><div class="m pop up" style="--d:2.4s">고마워요. 내일 봬요!</div></div>
+    <div class="ph"><b>비서</b><div class="plan on pop" style="--d:3.1s"><b>내일 오후 3시 · 회의</b><small>바다 님과의 대화에서</small></div><div class="plan pop" style="--d:3.5s"><b>금요일 · 자료 보내기</b><small>구름 님과의 대화에서</small></div><div class="plan pop" style="--d:3.8s"><b>답장할 대화 2개</b><small>눌러서 보기</small></div></div>
   </div>
 </div></div>
 <section><div class="in">
   <h2>하루가 지키는 것</h2>
-  <div class="three">
-    <div><h3>아는 사람과만</h3><p class="muted">공개 대화방이 없습니다. 링크만으로 방에 들어올 수도 없습니다.</p></div>
-    <div><h3>광고 없이</h3><p class="muted">대화 목록에 광고나 추천 글을 넣지 않습니다.</p></div>
-    <div><h3>보내는 것은 내가</h3><p class="muted">AI는 초안을 씁니다. 확인하고 보내는 것은 사용자입니다.</p></div>
+  <div class="three see">
+    <div class="pop" style="--d:0s"><h3>아는 사람과만</h3><p class="muted">공개 대화방이 없습니다. 링크만으로 방에 들어올 수도 없습니다.</p></div>
+    <div class="pop" style="--d:.18s"><h3>광고 없이</h3><p class="muted">대화 목록에 광고나 추천 글을 넣지 않습니다.</p></div>
+    <div class="pop" style="--d:.36s"><h3>보내는 것은 내가</h3><p class="muted">AI는 초안을 씁니다. 확인하고 보내는 것은 사용자입니다.</p></div>
   </div>
 </div></section>
 <section id="install"><div class="in">
@@ -129,7 +179,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 </div></section>
 <section><div class="in">
   <h2>자주 묻는 것</h2>
-  <details><summary>카톡 대화를 옮길 수 있습니까?</summary><p>PC 하루에서 카톡의 "대화 내보내기" 파일을 골라 방별로 가져올 수 있습니다. 꼭 필요한 방만 옮기는 것을 권합니다.</p></details>
+  <details><summary>카톡 대화를 옮길 수 있습니까?</summary><p>PC와 안드로이드 하루에서 카톡의 "대화 내보내기" 파일을 골라 방별로 가져올 수 있습니다. 옮긴 대화는 그 기기에만 저장됩니다. 꼭 필요한 방만 옮기는 것을 권합니다.</p></details>
   <details><summary>AI에는 무엇이 전송됩니까?</summary><p>답장, 요약, 일정 챙기기에 필요한 글이 AI 회사로 전송됩니다. 상대가 쓴 글도 포함될 수 있습니다. 가입할 때 이 내용에 동의를 받습니다.</p></details>
   <details><summary>내 정보는 어디에 저장됩니까?</summary><p>아이디, 이름, 프로필과 보낸 글, 사진은 하루의 시험용 서버에 저장됩니다. 계좌나 비밀번호 같은 민감한 내용은 보내지 마세요.</p></details>
   <details><summary>비밀번호를 잊으면 어떻게 합니까?</summary><p>가입할 때 받은 복구 번호로 새 비밀번호를 정합니다. 번호까지 잃으면 되찾을 수 없으니 꼭 적어 두세요.</p></details>
@@ -141,8 +191,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 // 설치 파일 주소. 공개할 때 채웁니다. 비어 있으면 '준비 중'으로 보입니다
 const FILES={apk:'',exe:''};
 const $=id=>document.getElementById(id);
-for(const a of [...document.querySelectorAll('[data-get]'),$('apk')]){const url=FILES[a.dataset.get||'apk'];if(url)a.href=url;else{a.setAttribute('aria-disabled','true');a.append(' · 준비 중')}}
-const android=/Android/i.test(navigator.userAgent);
+for(const a of [...document.querySelectorAll('[data-get]'),$('apk'),$('exe')]){const url=FILES[a.dataset.get||a.id];if(url)a.href=url;else{a.setAttribute('aria-disabled','true');a.append(' · 준비 중')}}
+$('size').hidden=!(FILES.apk&&FILES.exe);
+const android=/Android/i.test(navigator.userAgent),apple=/iPhone|iPad/i.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 let code='';
 function read(){
   const m=/^#([A-Z0-9]{4})-?([A-Z0-9]{4})$/i.exec(location.hash);
@@ -151,7 +202,7 @@ function read(){
   if(!code)return;
   const known=new URLSearchParams(location.search).has('install');
   if(!android||known)install();
-  if(!android){$('apk').hidden=$('again').hidden=true;$('tip').innerHTML='안드로이드 폰에서 이 링크를 열면 번호가 자동으로 적힙니다.<br>PC에서는 번호를 복사해 가입 화면에 붙여넣어 주세요.'}
+  if(!android){$('apk').hidden=$('again').hidden=true;$('exe').hidden=apple;$('tip').innerHTML=apple?'아이폰은 아직 쓸 수 없습니다.<br>안드로이드 폰이나 Windows PC에서 이 링크를 열어 주세요.':'번호를 복사해 가입 화면에 붙여넣어 주세요.<br>안드로이드 폰에서 이 링크를 열면 자동으로 적힙니다.'}
 }
 function install(){$('first').hidden=true;$('get').hidden=false}
 async function copy(){try{await navigator.clipboard.writeText(code);return true}catch{return false}}
@@ -163,8 +214,83 @@ function open(){
 }
 $('copy').onclick=async()=>{$('say').textContent=await copy()?'복사했습니다.':'번호를 길게 눌러 복사해 주세요.'};
 $('open').onclick=$('again').onclick=open;
-$('apk').onclick=e=>{if(!FILES.apk){e.preventDefault();$('say').textContent='설치 파일은 아직 준비 중입니다.';return}copy()};
+$('apk').onclick=$('exe').onclick=e=>{if(!FILES[e.currentTarget.id]){e.preventDefault();$('say').textContent='설치 파일은 아직 준비 중입니다.';return}copy()};
 addEventListener('hashchange',read);read();
+
+// ───── 외눈이와 구슬 ─────
+let calm=document.documentElement.classList.contains('calm');
+const scene=$('scene'),pal=$('pal'),eye=$('eye'),glint=$('glint'),cal=$('cal'),bubble=$('bubble'),wall=$('wall').firstChild,ground=$('floor').firstChild,foot=$('foot');
+const beads=[...scene.querySelectorAll('.bead')].map((el,i)=>({el,spin:el.firstChild,drop:scene.querySelectorAll('.drop')[i],late:i*2.3,done:true}));
+// 그림을 그린 카메라와 같은 셈으로, 선반 위의 자리를 화면의 %로 바꿉니다 (scene/scene-layers.html)
+function spot(x,y,z){const dy=y-2.9,dz=z-15,far=-(dy*1.6+dz*15)/15.0851,up=(dy*15-dz*1.6)/15.0851;return[50+115*x/far,50-276*up/far]}
+const R=.17,LAP=4.6,ROLL=3.1,HOP=.55;
+function bead(t){ // 말풍선에서 튀어나와 떨어지고, 통통 튀고, 구르다가, 달력의 날짜로 뛰어듭니다
+  const x=-2.05+3.75*Math.min(t,ROLL)/ROLL;
+  if(t<ROLL){
+    let y=1.95+1.4*t-4.5*t*t,b=t-.805;
+    if(b>0){y=R;for(const d of[.5,.28,.14]){if(b<d){y=R+4.5*b*(d-b);break}b-=d}}
+    return{p:spot(x,Math.max(y,R),.95),floor:spot(x,0,.95),high:y-R,turn:x/R,size:Math.min(1,t/.18)};
+  }
+  const k=(t-ROLL)/HOP,a=spot(1.7,R,.95);
+  return k<1?{p:[a[0]+(70.2-a[0])*k,a[1]+(62.4-a[1])*k-44*k*(1-k)],floor:a,high:1+k*3,turn:1.7/R+k*5,size:1-.45*k}:null;
+}
+// 용수철: 눌린 만큼 되돌아오며 조금 출렁입니다
+const spring=(k,c)=>({x:0,v:0,to:0,step(dt){for(let i=0;i<2;i++){this.v+=((this.to-this.x)*k-this.v*c)*dt/2;this.x+=this.v*dt/2}return this.x}});
+const squash=spring(380,11),nod=spring(300,9),puff=spring(320,10),gx=spring(170,24),gy=spring(170,24);
+let box,point=null,pointAt=-9e9,last=0,clock=0,raf=0,shown=false;
+const measure=()=>{box=scene.getBoundingClientRect()};
+function frame(now){
+  raf=requestAnimationFrame(frame);
+  const dt=Math.min(.033,(now-last)/1000||.016);last=now;clock+=dt;
+  const W=box.width,H=box.height;let watch=null;
+  for(const b of beads){
+    const s=clock-b.late,t=s<0?-1:s%LAP,v=t<0?null:bead(t);
+    b.el.style.visibility=b.drop.style.visibility=v?'visible':'hidden';
+    if(!v){if(!b.done){b.done=true;if(t>0){nod.v+=3.4;const r=$('ring');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}}continue}
+    if(b.done){b.done=false;puff.v+=3}
+    b.el.style.transform=`translate3d(${v.p[0]*W/100}px,${v.p[1]*H/100}px,0) scale(${v.size})`;
+    b.spin.style.transform=`rotate(${v.turn}rad)`;
+    b.drop.style.transform=`translate3d(${v.floor[0]*W/100}px,${v.floor[1]*H/100}px,0) scale(${1/(1+v.high*.5)})`;
+    b.drop.style.opacity=Math.max(0,1-v.high*.55);
+    if(!watch||v.p[0]>watch[0])watch=v.p;
+  }
+  // 눈: 손이 움직이면 손을, 쉬고 있으면 구슬을 봅니다
+  let tx=0,ty=0;
+  if(point&&now-pointAt<2500){tx=point[0]-box.left-W/2;ty=point[1]-(box.top+H*.42)}
+  else if(watch){tx=(watch[0]-50)*W/100;ty=(watch[1]-42)*H/100}
+  const far=Math.hypot(tx,ty),pull=Math.min(1,far/(W*.13))/(far||1);gx.to=tx*pull;gy.to=ty*pull;
+  const ex=gx.step(dt),ey=gy.step(dt);
+  eye.style.transform=`translate3d(${ex*17}%,${ey*13}%,0)`;
+  glint.style.transform=`translate3d(${ex*26}%,${ey*20}%,0)`;
+  // 몸: 제자리에서 통통, 누르면 납작
+  const q=Math.max(-.22,Math.min(.5,squash.step(dt))),u=clock%1.35/1.35,rest=squash.to?0:1;let hop=0,flat=0;
+  if(u<.42)flat=.075*Math.sin(u/.42*Math.PI);else{const a=(u-.42)/.58;hop=4*a*(1-a)*7;flat=-.03*Math.sin(2*Math.PI*a)**2}
+  flat=flat*rest+q;
+  pal.style.transform=`translate3d(0,${-hop*rest}%,0) rotate(${ex*2}deg) scale(${1+flat*.6},${1-flat})`;
+  // 그림자: 떠오르면 벽 그림자는 올라가고, 바닥 그림자는 흐려지고, 발밑은 작아집니다
+  const up=hop*rest,air=up/7,wide=1+flat*.6;
+  wall.style.transform=`translate3d(${up*.0016*W}px,${-up*.0048*H}px,0) scale(${wide},${1-flat})`;
+  ground.style.transform=`translate3d(${up*.0016*W}px,${-up*.0011*H}px,0) scale(${wide},1)`;
+  ground.style.opacity=1-air*.5;
+  foot.style.transform=`scale(${wide*(1-air*.34)})`;foot.style.opacity=1-air*.45;
+  const n=nod.step(dt),f=puff.step(dt);
+  cal.style.transform=`rotate(${n*9}deg) scale(${1+n*.25},${1-n*.45})`;
+  bubble.style.transform=`scale(${1+f*.5},${1-f*.4})`;
+}
+function run(){const go=shown&&!document.hidden&&!calm;if(go&&!raf){measure();last=performance.now();raf=requestAnimationFrame(frame)}else if(!go&&raf){cancelAnimationFrame(raf);raf=0}}
+if(calm){const v=bead(2.6),b=beads[0];b.el.style.visibility='visible';b.el.style.left=v.p[0]+'%';b.el.style.top=v.p[1]+'%';
+  $('wake').onclick=()=>{calm=false;b.el.style.left=b.el.style.top='';document.documentElement.classList.remove('calm');run()}}
+const look=e=>{point=[e.clientX,e.clientY];pointAt=performance.now()};
+addEventListener('pointermove',look,{passive:true});addEventListener('pointerdown',look,{passive:true});
+addEventListener('scroll',()=>{if(raf)measure()},{passive:true});addEventListener('resize',measure);
+document.addEventListener('visibilitychange',run);
+pal.addEventListener('pointerdown',()=>{squash.to=.34;squash.v+=4});
+for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{squash.to=0});
+pal.addEventListener('click',e=>{if(!e.detail)squash.v+=9}); // 자판으로 눌렀을 때
+pal.addEventListener('contextmenu',e=>e.preventDefault());
+new IntersectionObserver(list=>{shown=list.at(-1).isIntersecting;run()}).observe(scene);
+const seen=new IntersectionObserver(list=>{for(const e of list)if(e.isIntersecting){e.target.classList.add('go');seen.unobserve(e.target)}},{threshold:.3});
+document.querySelectorAll('.see').forEach(el=>seen.observe(el));
 </script>
 </body>
 </html>
