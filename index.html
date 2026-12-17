@@ -90,16 +90,6 @@ section+section{border-top:1px solid var(--line)}
 ol{margin:0;padding-left:24px}li{margin-bottom:10px}
 details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
-/* 초대 링크로 왔을 때 */
-.invite{background:var(--wall);min-height:100svh;text-align:center;padding:84px 0 48px}
-.invite .in{max-width:460px}
-.invite img{display:block;width:100%;height:auto;aspect-ratio:2;border-radius:24px;margin-bottom:14px}
-.invite h1{font-size:30px}
-.code{background:var(--card);border-radius:20px;padding:16px;margin:20px 0 14px}
-.code strong{display:block;font-size:31px;letter-spacing:.06em;line-height:1.35;user-select:all}
-.code button{border:0;background:none;color:var(--deep);font:inherit;font-size:16px;text-decoration:underline;padding:9px 16px;cursor:pointer}
-.invite .btn{display:block;width:100%;margin-bottom:10px}
-.invite ol{text-align:left;margin:18px 0}
 @media(max-width:860px){.show .in,.three,.two{grid-template-columns:1fr}section,.show{padding:56px 0}
 .scene{width:168%;margin:-8px -34% 0}.three{gap:16px}.phones{height:665px;max-width:420px;width:100%;margin:0 auto}.ph{width:228px;height:450px;font-size:14px;padding:20px 12px}.ph:first-child{left:0}.ph:last-child{right:0;top:262px;height:375px}}
 /* 기기에서 움직임을 꺼 둔 사람에게는 멈춘 화면과, 직접 켜는 단추를 보입니다 */
@@ -114,24 +104,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 </head>
 <body>
 <header><div class="in"><img src="icon.png" alt="">하루<a href="#install" id="how">설치 방법</a></div></header>
-
-<main id="invite" class="invite" hidden><div class="in">
-  <img src="invite.webp" alt="" width="1000" height="500">
-  <h1>친구가 하루로<br>초대했습니다</h1>
-  <div class="code"><span class="muted">초대 번호</span><strong id="code"></strong><button type="button" id="copy">번호 복사</button></div>
-  <div id="first">
-    <button type="button" class="btn" id="open">하루 시작하기</button>
-    <p class="muted">하루가 있으면 바로 열리고, 없으면 설치로 이어집니다.</p>
-  </div>
-  <div id="get" hidden>
-    <a class="btn" id="apk">하루 설치하기</a>
-    <a class="btn" id="exe" hidden>Windows PC용 받기</a>
-    <button type="button" class="btn light" id="again">설치했습니다 · 하루 열기</button>
-    <p class="muted" id="tip">하루를 열면 초대 번호가 자동으로 적힙니다.</p>
-  </div>
-  <p id="say" role="status"></p>
-  <p><a href="./">하루 알아보기</a></p>
-</div></main>
 
 <div id="home">
 <main>
@@ -197,6 +169,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
     <h2 id="locktitle">하루 안드로이드 앱 받기</h2>
     <p class="muted">초대한 분에게 받은 비밀번호를 넣어 주세요.</p>
     <input id="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="40" aria-label="설치 비밀번호" required>
+    <p id="lockcode" class="muted" hidden></p>
     <p id="locksay" role="status"></p>
     <button class="btn" id="go">받기</button>
     <button type="button" class="btn light" id="lockclose">닫기</button>
@@ -208,13 +181,15 @@ const FILES={apk:'',exe:''};
 const $=id=>document.getElementById(id);
 // 안드로이드 앱은 비밀번호를 서버가 확인하고, 잠깐 쓰는 주소를 줍니다
 const GET='https://guxtiqgjzzdlniveeggb.supabase.co/functions/v1/download';
-for(const a of [...document.querySelectorAll('[data-get]'),$('apk'),$('exe')]){const kind=a.dataset.get||a.id,url=FILES[kind];if(kind==='apk'){a.href='?app';a.onclick=e=>{e.preventDefault();if(a.id==='apk')copy();ask()}}else if(url)a.href=url;else{a.setAttribute('aria-disabled','true');a.append(' · 준비 중')}}
+for(const a of document.querySelectorAll('[data-get]')){const kind=a.dataset.get,url=FILES[kind];if(kind==='apk'){a.href='?app';a.onclick=e=>{e.preventDefault();ask()}}else if(url)a.href=url;else{a.setAttribute('aria-disabled','true');a.append(' · 준비 중')}}
 $('size').hidden=true;
 function ask(){$('locksay').textContent='';if(!$('lock').open)$('lock').showModal();$('pw').focus()}
 $('lockclose').onclick=()=>$('lock').close();
 $('lockform').onsubmit=async e=>{
   e.preventDefault();
   const say=text=>$('locksay').textContent=text;
+  // 복사는 누른 그 순간에 해야 합니다
+  if(code)copy().then(ok=>$('lockcode').textContent=ok?'초대 번호를 복사했습니다. 가입할 때 붙여넣어 주세요.':'가입할 때 초대 번호 '+code+' 를 적어 주세요.');
   $('go').disabled=true;say('확인하는 중입니다…');
   try{
     const r=await fetch(GET,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('pw').value})});
@@ -224,27 +199,15 @@ $('lockform').onsubmit=async e=>{
   $('go').disabled=false;
 };
 const android=/Android/i.test(navigator.userAgent),apple=/iPhone|iPad/i.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+// 초대 링크(…/haru/#ABCD-2345)로 와도 홈페이지를 그대로 보여 주고, 번호는 '받기'를 누를 때 복사합니다
 let code='';
 function read(){
   const m=/^#([A-Z0-9]{4})-?([A-Z0-9]{4})$/i.exec(location.hash);
-  code=m?(m[1]+'-'+m[2]).toUpperCase():'';
-  $('invite').hidden=!code;$('home').hidden=!!code;$('how').hidden=!!code;$('code').textContent=code;
-  if(!code)return;
-  const known=new URLSearchParams(location.search).has('install');
-  if(!android||known)install();
-  if(!android){$('apk').hidden=$('again').hidden=true;$('exe').hidden=apple;$('tip').innerHTML=apple?'아이폰은 아직 쓸 수 없습니다.<br>안드로이드 폰이나 Windows PC에서 이 링크를 열어 주세요.':'번호를 복사해 가입 화면에 붙여넣어 주세요.<br>안드로이드 폰에서 이 링크를 열면 자동으로 적힙니다.'}
+  if(!m)return;
+  code=(m[1]+'-'+m[2]).toUpperCase();
+  $('lockcode').textContent='초대 번호 '+code+' · 받기를 누르면 복사됩니다.';$('lockcode').hidden=false;
 }
-function install(){$('first').hidden=true;$('get').hidden=false}
 async function copy(){try{await navigator.clipboard.writeText(code);return true}catch{return false}}
-// 하루가 있으면 번호를 들고 열리고, 없으면 설치 화면으로 바뀝니다
-function open(){
-  const back=location.origin+location.pathname+'?install#'+code;
-  location.href='intent://invite/'+code+'#Intent;scheme=haru;package=app.haru.haru_phone;'+(location.protocol.startsWith('http')?'S.browser_fallback_url='+encodeURIComponent(back)+';':'')+'end';
-  setTimeout(()=>{if(!document.hidden)install()},1800);
-}
-$('copy').onclick=async()=>{$('say').textContent=await copy()?'복사했습니다.':'번호를 길게 눌러 복사해 주세요.'};
-$('open').onclick=$('again').onclick=open;
-$('exe').onclick=e=>{if(!FILES[e.currentTarget.id]){e.preventDefault();$('say').textContent='설치 파일은 아직 준비 중입니다.';return}copy()};
 addEventListener('hashchange',read);read();
 // 링크(…/haru/?app)를 보내면 바로 비밀번호 칸이 열립니다
 if(new URLSearchParams(location.search).has('app'))ask();
