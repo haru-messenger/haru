@@ -105,6 +105,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 /* 기기에서 움직임을 꺼 둔 사람에게는 멈춘 화면과, 직접 켜는 단추를 보입니다 */
 .calm{scroll-behavior:auto}.calm .btn,.calm .btn:active{transition:none;transform:none}.calm.js .pop{opacity:1;animation:none}
 #wake{display:none}.calm #wake{display:block;width:fit-content;margin:0 auto 22px;border:0;background:none;color:var(--deep);font:inherit;font-size:16px;text-decoration:underline;padding:10px 16px;cursor:pointer}
+#lock{border:0;border-radius:28px;padding:28px 24px;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 24px 60px -20px #23301f80;text-align:center}
+#lock::backdrop{background:#23301f66}
+#lock h2{margin:0 0 6px;font-size:21px}
+#lock input{width:100%;margin:14px 0;padding:14px;border:2px solid #c9d3bd;border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-size:22px;text-align:center;letter-spacing:.3em}
+#lock .btn{display:block;width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -187,12 +192,37 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 </main>
 <footer class="muted"><div class="in">하루 메신저 · 시험 운영 중</div></footer>
 </div>
+<dialog id="lock" aria-labelledby="locktitle">
+  <form id="lockform">
+    <h2 id="locktitle">하루 안드로이드 앱 받기</h2>
+    <p class="muted">초대한 분에게 받은 비밀번호를 넣어 주세요.</p>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="40" aria-label="설치 비밀번호" required>
+    <p id="locksay" role="status"></p>
+    <button class="btn" id="go">받기</button>
+    <button type="button" class="btn light" id="lockclose">닫기</button>
+  </form>
+</dialog>
 <script>
 // 설치 파일 주소. 공개할 때 채웁니다. 비어 있으면 '준비 중'으로 보입니다
 const FILES={apk:'',exe:''};
 const $=id=>document.getElementById(id);
-for(const a of [...document.querySelectorAll('[data-get]'),$('apk'),$('exe')]){const url=FILES[a.dataset.get||a.id];if(url)a.href=url;else{a.setAttribute('aria-disabled','true');a.append(' · 준비 중')}}
-$('size').hidden=!(FILES.apk&&FILES.exe);
+// 안드로이드 앱은 비밀번호를 서버가 확인하고, 잠깐 쓰는 주소를 줍니다
+const GET='https://guxtiqgjzzdlniveeggb.supabase.co/functions/v1/download';
+for(const a of [...document.querySelectorAll('[data-get]'),$('apk'),$('exe')]){const kind=a.dataset.get||a.id,url=FILES[kind];if(kind==='apk'){a.href='?app';a.onclick=e=>{e.preventDefault();if(a.id==='apk')copy();ask()}}else if(url)a.href=url;else{a.setAttribute('aria-disabled','true');a.append(' · 준비 중')}}
+$('size').hidden=true;
+function ask(){$('locksay').textContent='';if(!$('lock').open)$('lock').showModal();$('pw').focus()}
+$('lockclose').onclick=()=>$('lock').close();
+$('lockform').onsubmit=async e=>{
+  e.preventDefault();
+  const say=text=>$('locksay').textContent=text;
+  $('go').disabled=true;say('확인하는 중입니다…');
+  try{
+    const r=await fetch(GET,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('pw').value})});
+    if(r.ok){const{url}=await r.json();location.href=url;say('받기 시작했습니다. 받은 파일을 눌러 설치해 주세요.');$('pw').value=''}
+    else say(r.status===401?'비밀번호가 맞지 않습니다.':r.status===429?'여러 번 틀렸습니다. 1시간 뒤에 다시 해 주세요.':'지금은 받을 수 없습니다. 잠시 뒤에 다시 해 주세요.')
+  }catch{say('연결하지 못했습니다. 인터넷을 확인해 주세요.')}
+  $('go').disabled=false;
+};
 const android=/Android/i.test(navigator.userAgent),apple=/iPhone|iPad/i.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 let code='';
 function read(){
@@ -214,8 +244,10 @@ function open(){
 }
 $('copy').onclick=async()=>{$('say').textContent=await copy()?'복사했습니다.':'번호를 길게 눌러 복사해 주세요.'};
 $('open').onclick=$('again').onclick=open;
-$('apk').onclick=$('exe').onclick=e=>{if(!FILES[e.currentTarget.id]){e.preventDefault();$('say').textContent='설치 파일은 아직 준비 중입니다.';return}copy()};
+$('exe').onclick=e=>{if(!FILES[e.currentTarget.id]){e.preventDefault();$('say').textContent='설치 파일은 아직 준비 중입니다.';return}copy()};
 addEventListener('hashchange',read);read();
+// 링크(…/haru/?app)를 보내면 바로 비밀번호 칸이 열립니다
+if(new URLSearchParams(location.search).has('app'))ask();
 
 // ───── 외눈이와 구슬 ─────
 let calm=document.documentElement.classList.contains('calm');
