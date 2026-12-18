@@ -48,10 +48,19 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 #wall img{position:absolute;left:45.833%;top:47.826%;width:29.167%;height:65.217%;transform-origin:22% 80%;will-change:transform}
 #floor img{position:absolute;left:40%;top:0;width:30.833%;height:100%;transform-origin:35% 45%;will-change:transform}
 #foot{left:44.9%;top:71.1%;width:11.6%;height:5.2%;border-radius:50%;background:radial-gradient(closest-side,#4a4224b0 0 45%,#4a42246b 70%,transparent);pointer-events:none}
-#bubble{left:22.75%;top:26.6%;width:13.958%;height:24.3%}
+#bubble{left:22.75%;top:26.6%;width:13.958%;height:24.3%;transform-origin:30% 95%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:20%}
+#bubble:focus-visible{outline:3px solid #ffc94f;outline-offset:4px}
 #cal{left:62.292%;top:39.4%;width:12.5%;height:35%;transform-origin:50% 96%}
 #pal{left:39.5%;top:27.3%;width:21%;height:48%;transform-origin:56% 97%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:45%}
 #eye{left:31.55%;top:13.96%;width:36.9%;height:33.96%}
+#hshade{position:absolute;left:52.083%;top:33%;width:35.417%;height:50%;pointer-events:none}
+#hshade img{width:100%;height:100%}
+#sun{left:63.333%;top:34.3%;width:17.292%;height:42.2%;transform-origin:50% 95%;padding:0;border:0;background:none;cursor:pointer;border-radius:45%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#sun:focus-visible{outline:3px solid #ffc94f;outline-offset:4px}
+#sun-eye{left:48.916%;top:38.63%;width:16.145%;height:15.88%}
+#sun.hop{animation:sunhop .5s cubic-bezier(.23,1,.32,1)}
+@keyframes sunhop{0%{transform:scale(1,1)}30%{transform:scale(1.07,.9)}60%{transform:translateY(-6%) scale(.97,1.05)}100%{transform:scale(1,1)}}
+@media (prefers-reduced-motion:reduce){#sun.hop{animation:none}}
 #glint{left:54%;top:15%;width:29%;height:32%;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff 45%,#e6ece0)}
 .bead{left:0;top:0;width:2.7%;aspect-ratio:1;margin:-1.35% 0 0 -1.35%;visibility:hidden}
 .bead i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 17%,#fff6d8 0 13%,transparent 15%),radial-gradient(circle at 22% 70%,#fff6d8 0 11%,transparent 13%),radial-gradient(circle at 78% 70%,#fff6d8 0 11%,transparent 13%),#ffc94f}
@@ -115,16 +124,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
     <p class="muted" id="size" hidden>무료 시험판입니다. 파일은 각각 약 21MB입니다.</p>
   </div>
   <div class="scene" id="scene">
-    <img class="stage" src="stage.webp" width="2400" height="1000" alt="점토 선반 위에서 외눈이 하루가 웃고 있고, 왼쪽 말풍선에서 나온 구슬이 오른쪽 달력으로 굴러가는 모습">
+    <img class="stage" src="stage.webp" width="2400" height="1000" alt="점토 선반 위에서 해랑과 해달이가 웃고 있고, 왼쪽 말풍선에서 나온 구슬이 오른쪽 달력으로 굴러가는 모습">
     <div class="hold" id="wall"><img src="shade-wall.webp" alt=""></div>
     <div class="hold" id="floor"><img src="shade-floor.webp" alt=""></div>
     <div class="bit" id="foot"></div>
-    <div class="bit" id="bubble"><img src="bubble.webp" alt=""></div>
+    <button type="button" class="bit" id="bubble" aria-label="말풍선 눌러 구슬 더 굴리기"><img src="bubble.webp" alt="" draggable="false"></button>
     <div class="bit" id="cal"><img src="calendar.webp" alt=""></div>
     <div class="bit" id="ring"></div>
-    <button type="button" class="bit" id="pal" aria-label="외눈이 눌러 보기"><img src="body.webp" alt="" draggable="false"><span class="bit" id="eye"><img src="eye.webp" alt="" draggable="false"><span class="bit" id="glint"></span></span></button>
-    <div class="bit drop"></div><div class="bit drop"></div>
-    <div class="bit bead"><i></i></div><div class="bit bead"><i></i></div>
+    <button type="button" class="bit" id="pal" aria-label="해랑 눌러 보기"><img src="body.webp" alt="" draggable="false"><span class="bit" id="eye"><img src="eye.webp" alt="" draggable="false"><span class="bit" id="glint"></span></span></button>
+    <div class="hold" id="hshade"><img src="haedal-shade.webp" alt=""></div>
+    <button type="button" class="bit" id="sun" aria-label="해달이 눌러 보기"><img src="haedal-body.webp" alt="" draggable="false"><span class="bit" id="sun-eye"><img src="haedal-eye.webp" alt="" draggable="false"></span></button>
+    <div class="bit drop"></div><div class="bit drop"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div>
+    <div class="bit bead"><i></i></div><div class="bit bead"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div>
   </div>
   <button type="button" id="wake">움직임 켜기</button>
 </div>
@@ -214,8 +225,8 @@ if(new URLSearchParams(location.search).has('app'))ask();
 
 // ───── 외눈이와 구슬 ─────
 let calm=document.documentElement.classList.contains('calm');
-const scene=$('scene'),pal=$('pal'),eye=$('eye'),glint=$('glint'),cal=$('cal'),bubble=$('bubble'),wall=$('wall').firstChild,ground=$('floor').firstChild,foot=$('foot');
-const beads=[...scene.querySelectorAll('.bead')].map((el,i)=>({el,spin:el.firstChild,drop:scene.querySelectorAll('.drop')[i],late:i*2.3,done:true}));
+const scene=$('scene'),pal=$('pal'),eye=$('eye'),glint=$('glint'),sun=$('sun'),sunEye=$('sun-eye'),cal=$('cal'),bubble=$('bubble'),wall=$('wall').firstChild,ground=$('floor').firstChild,foot=$('foot');
+const beads=[...scene.querySelectorAll('.bead')].map((el,i)=>({el,spin:el.firstChild,drop:scene.querySelectorAll('.drop')[i],late:i*2.3,done:true,extra:el.classList.contains('x'),start:null}));
 // 그림을 그린 카메라와 같은 셈으로, 선반 위의 자리를 화면의 %로 바꿉니다 (scene/scene-layers.html)
 function spot(x,y,z){const dy=y-2.9,dz=z-15,far=-(dy*1.6+dz*15)/15.0851,up=(dy*15-dz*1.6)/15.0851;return[50+115*x/far,50-276*up/far]}
 const R=.17,LAP=4.6,ROLL=3.1,HOP=.55;
@@ -232,14 +243,19 @@ function bead(t){ // 말풍선에서 튀어나와 떨어지고, 통통 튀고, �
 // 용수철: 눌린 만큼 되돌아오며 조금 출렁입니다
 const spring=(k,c)=>({x:0,v:0,to:0,step(dt){for(let i=0;i<2;i++){this.v+=((this.to-this.x)*k-this.v*c)*dt/2;this.x+=this.v*dt/2}return this.x}});
 const squash=spring(380,11),nod=spring(300,9),puff=spring(320,10),gx=spring(170,24),gy=spring(170,24);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const burst={until:0,next:0,gap:.5,mild:false};
 let box,point=null,pointAt=-9e9,last=0,clock=0,raf=0,shown=false;
 const measure=()=>{box=scene.getBoundingClientRect()};
 function frame(now){
   raf=requestAnimationFrame(frame);
   const dt=Math.min(.033,(now-last)/1000||.016);last=now;clock+=dt;
   const W=box.width,H=box.height;let watch=null;
+  // 말풍선을 누르면 한동안 구슬이 연달아 나옵니다
+  while(clock>=burst.next&&clock<burst.until){const b=beads.find(x=>x.extra&&x.start==null);burst.next+=burst.gap;if(b){b.start=clock;puff.v+=burst.mild?1.4:2.6}}
   for(const b of beads){
-    const s=clock-b.late,t=s<0?-1:s%LAP,v=t<0?null:bead(t);
+    const s=b.extra?(b.start==null?-1:clock-b.start):clock-b.late,t=s<0?-1:b.extra?s:s%LAP,v=t<0?null:bead(t);
+    if(b.extra&&t>ROLL+HOP)b.start=null; // 눌러서 나온 구슬은 한 번 굴러가고 끝납니다
     b.el.style.visibility=b.drop.style.visibility=v?'visible':'hidden';
     if(!v){if(!b.done){b.done=true;if(t>0){nod.v+=3.4;const r=$('ring');r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}}continue}
     if(b.done){b.done=false;puff.v+=3}
@@ -257,6 +273,7 @@ function frame(now){
   const ex=gx.step(dt),ey=gy.step(dt);
   eye.style.transform=`translate3d(${ex*17}%,${ey*13}%,0)`;
   glint.style.transform=`translate3d(${ex*26}%,${ey*20}%,0)`;
+  sunEye.style.transform=`translate3d(${ex*40}%,${ey*40}%,0)`;
   // 몸: 제자리에서 통통, 누르면 납작
   const q=Math.max(-.22,Math.min(.5,squash.step(dt))),u=clock%1.35/1.35,rest=squash.to?0:1;let hop=0,flat=0;
   if(u<.42)flat=.075*Math.sin(u/.42*Math.PI);else{const a=(u-.42)/.58;hop=4*a*(1-a)*7;flat=-.03*Math.sin(2*Math.PI*a)**2}
@@ -280,9 +297,18 @@ addEventListener('pointermove',look,{passive:true});addEventListener('pointerdow
 addEventListener('scroll',()=>{if(raf)measure()},{passive:true});addEventListener('resize',measure);
 document.addEventListener('visibilitychange',run);
 pal.addEventListener('pointerdown',()=>{squash.to=.34;squash.v+=4});
+// 말풍선 누르기: 해랑 누르기와는 따로 움직입니다. 움직임 줄이기를 쓰는 분에게는 약하게(구슬 2개) 보여 줍니다
+function pop(){
+  if(calm){calm=false;beads[0].el.style.left=beads[0].el.style.top='';document.documentElement.classList.remove('calm');}
+  const mild=reduce;burst.mild=mild;burst.gap=mild?1.2:.5;burst.until=clock+(mild?2.4:3.6);burst.next=clock;puff.v+=mild?3:7;
+  run();
+}
+bubble.addEventListener('click',pop);
 for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{squash.to=0});
 pal.addEventListener('click',e=>{if(!e.detail)squash.v+=9}); // 자판으로 눌렀을 때
 pal.addEventListener('contextmenu',e=>e.preventDefault());
+sun.addEventListener('click',()=>{sun.classList.remove('hop');void sun.offsetWidth;sun.classList.add('hop')});
+sun.addEventListener('contextmenu',e=>e.preventDefault());
 new IntersectionObserver(list=>{shown=list.at(-1).isIntersecting;run()}).observe(scene);
 const seen=new IntersectionObserver(list=>{for(const e of list)if(e.isIntersecting){e.target.classList.add('go');seen.unobserve(e.target)}},{threshold:.3});
 document.querySelectorAll('.see').forEach(el=>seen.observe(el));
