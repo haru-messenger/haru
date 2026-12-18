@@ -44,6 +44,7 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 .bit{position:absolute;will-change:transform}
 /* 외눈이의 그림자: 벽, 바닥, 발밑 세 장이 몸과 함께 움직입니다 */
 .hold{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none}
+#wall,#floor,#foot{display:none}
 #wall{top:0;height:69%}#floor{top:69%;height:8.5%}
 #wall img{position:absolute;left:45.833%;top:47.826%;width:29.167%;height:65.217%;transform-origin:22% 80%;will-change:transform}
 #floor img{position:absolute;left:40%;top:0;width:30.833%;height:100%;transform-origin:35% 45%;will-change:transform}
@@ -51,8 +52,8 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 #bubble{left:22.75%;top:26.6%;width:13.958%;height:24.3%;transform-origin:30% 95%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:20%}
 #bubble:focus-visible{outline:3px solid #ffc94f;outline-offset:4px}
 #cal{left:62.292%;top:39.4%;width:12.5%;height:35%;transform-origin:50% 96%}
-#pal{left:39.5%;top:27.3%;width:21%;height:48%;transform-origin:56% 97%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:45%}
-#eye{left:31.55%;top:13.96%;width:36.9%;height:33.96%}
+#pal{left:78.5%;top:3%;width:14.5%;height:33.2%;transform-origin:56% 97%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:45%}
+#eye{left:34.85%;top:16.9%;width:30.3%;height:27.9%}
 #hshade{position:absolute;left:52.083%;top:33%;width:35.417%;height:50%;pointer-events:none}
 #hshade img{width:100%;height:100%}
 #sun{left:63.333%;top:34.3%;width:17.292%;height:42.2%;transform-origin:50% 95%;padding:0;border:0;background:none;cursor:pointer;border-radius:45%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -267,8 +268,8 @@ function frame(now){
   }
   // 눈: 손이 움직이면 손을, 쉬고 있으면 구슬을 봅니다
   let tx=0,ty=0;
-  if(point&&now-pointAt<2500){tx=point[0]-box.left-W/2;ty=point[1]-(box.top+H*.42)}
-  else if(watch){tx=(watch[0]-50)*W/100;ty=(watch[1]-42)*H/100}
+  if(point&&now-pointAt<2500){tx=point[0]-box.left-W*.857;ty=point[1]-(box.top+H*.2)}
+  else if(watch){tx=(watch[0]-85.7)*W/100;ty=(watch[1]-20)*H/100}
   const far=Math.hypot(tx,ty),pull=Math.min(1,far/(W*.13))/(far||1);gx.to=tx*pull;gy.to=ty*pull;
   const ex=gx.step(dt),ey=gy.step(dt);
   eye.style.transform=`translate3d(${ex*17}%,${ey*13}%,0)`;
