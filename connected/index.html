@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루 · 구글 연결</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #eceee8; color: #2b2723; font-family: "Pretendard", "Malgun Gothic", sans-serif; text-align: center; word-break: keep-all; }
+  main { width: 100%; max-width: 360px; background: #fff; border-radius: 28px; padding: 36px 28px 30px; box-shadow: 0 18px 48px rgba(60, 50, 40, .12); }
+  .face { width: 168px; height: 168px; margin: 0 auto 20px; border-radius: 50%; background: url(taerang.jpg) center / cover; position: relative; animation: pop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .ok { position: absolute; right: 6px; bottom: 6px; width: 46px; height: 46px; border-radius: 50%; background: #f2a23a; border: 4px solid #fff; color: #fff; font: bold 24px/38px sans-serif; }
+  h1 { font-size: 25px; margin-bottom: 10px; }
+  p { font-size: 15px; line-height: 1.65; color: #6d655d; }
+  [hidden] { display: none !important; }
+  ul { list-style: none; padding: 0; display: flex; gap: 8px; justify-content: center; margin: 20px 0 22px; }
+  li { font-size: 13px; background: #f6f0e7; border-radius: 999px; padding: 7px 13px; }
+  small { display: block; margin-top: 20px; font-size: 13px; color: #9a9189; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .face { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="face" role="img" aria-label="태랑"><span class="ok" id="mark">✓</span></div>
+  <h1 id="head">연결됐습니다!</h1>
+  <p id="words">이제 태랑이가 부탁하신 일을<br>구글에서 도와드릴게요.</p>
+  <ul id="chips"><li>일정</li><li>메일</li><li>드라이브</li></ul>
+  <small>이 창을 닫고 하루로 돌아가 주세요.</small>
+</main>
+<script>
+  // 주소의 값은 아래 정해 둔 말을 고르는 데만 씁니다 (화면에 그대로 넣지 않습니다)
+  var say = {
+    part: ["!", "일부만 연결됐습니다", "빠진 권한의 기능은 쓸 수 없어요.\n하루 설정에서 다시 연결해 주세요."],
+    bad:  ["!", "연결하지 못했습니다", "연결 주소가 올바르지 않아요.\n하루 설정에서 다시 연결해 주세요."],
+    old:  ["!", "연결하지 못했습니다", "시간이 지났거나 이미 쓴 주소예요.\n하루 설정에서 다시 연결해 주세요."],
+    token:["!", "연결하지 못했습니다", "구글에서 연결 값을 받지 못했어요.\n다시 시도해 주세요."],
+    err:  ["!", "연결하지 못했습니다", "오류가 났어요.\n조금 뒤에 다시 시도해 주세요."]
+  }[new URLSearchParams(location.search).get("r")];
+  if (say) {
+    document.getElementById("mark").textContent = say[0];
+    document.getElementById("head").textContent = say[1];
+    var w = document.getElementById("words"); w.textContent = say[2]; w.style.whiteSpace = "pre-line";
+    document.getElementById("chips").hidden = true;
+  }
+</script>
+</body>
+</html>
