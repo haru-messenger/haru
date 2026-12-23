@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<title>하루 비밀번호 새로 정하기</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f3e8;font-family:system-ui,"Malgun Gothic",sans-serif;color:#2b3a2e}
+main{width:min(92vw,380px);background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+h1{font-size:20px;margin:0 0 6px}
+p{margin:0 0 16px;color:#5a6b5e;font-size:14px;line-height:1.5}
+label{display:block;font-size:13px;margin:12px 0 4px}
+input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9d3c4;border-radius:12px;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:#3d7a4f;color:#fff;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#msg{margin-top:14px;font-size:14px;min-height:20px}
+.err{color:#b3261e}.good{color:#2e7d32}
+</style>
+</head>
+<body>
+<main>
+<h1>비밀번호 새로 정하기</h1>
+<p>새 비밀번호를 두 번 적어 주세요. 이 주소는 메일을 받고 30분 안에 한 번만 쓸 수 있습니다.</p>
+<form id="f" autocomplete="off">
+<label for="a">새 비밀번호 (8자 이상)</label>
+<input id="a" type="password" autocomplete="new-password" required minlength="6" maxlength="72">
+<label for="b">한 번 더</label>
+<input id="b" type="password" autocomplete="new-password" required minlength="6" maxlength="72">
+<button id="go" type="submit">비밀번호 바꾸기</button>
+</form>
+<div id="msg" role="status"></div>
+</main>
+<script>
+const API = "https://guxtiqgjzzdlniveeggb.supabase.co/functions/v1/reset-apply";
+const token = (location.hash.match(/t=([0-9a-f]{64})/) || [])[1] || "";
+history.replaceState(null, "", location.pathname); // 주소창에서 번호표를 지웁니다
+const msg = document.getElementById("msg"), go = document.getElementById("go");
+const say = (text, cls) => { msg.textContent = text; msg.className = cls || ""; };
+if (!token) { say("주소가 올바르지 않습니다. 메일의 링크를 다시 눌러 주세요.", "err"); go.disabled = true; }
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const a = document.getElementById("a").value, b = document.getElementById("b").value;
+  if ([...a].length < 8) return say("비밀번호는 8자 이상으로 해 주세요.", "err");
+  if (a !== b) return say("두 번 적은 비밀번호가 같지 않습니다.", "err");
+  go.disabled = true; say("바꾸는 중…");
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, password: a }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { say("바꿨습니다. 하루 앱에서 새 비밀번호로 로그인해 주세요.", "good"); document.getElementById("f").style.display = "none"; return; }
+    say(j.error === "expired" ? "링크가 지났거나 이미 썼습니다. 앱에서 메일을 다시 받아 주세요." : j.error === "password" ? "비밀번호를 확인해 주세요. (8자 이상 72바이트 이하)" : "지금은 바꿀 수 없습니다. 잠시 뒤 다시 해 주세요.", "err");
+  } catch { say("연결하지 못했습니다. 인터넷을 확인해 주세요.", "err"); }
+  go.disabled = false;
+});
+</script>
+</body>
+</html>
