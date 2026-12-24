@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#d2dbdd">
 <link rel="icon" href="icon.png">
 <style>
-:root{color-scheme:light;--wall:#f1f3e8;--mist:#e3f2d6;--paper:#fffdf6;--card:#fffefa;--peach:#ffe1cf;--butter:#ffeebd;--mint:#daf1cf;--pop:cubic-bezier(.34,1.56,.64,1);--ink:#23301f;--muted:#4f5a4a;--line:#d9dccd;--deep:#2f6b3a;--mine:#cdeabf;--clay:#f2926a}
+:root{color-scheme:only light;--wall:#f1f3e8;--mist:#e3f2d6;--paper:#fffdf6;--card:#fffefa;--peach:#ffe1cf;--butter:#ffeebd;--mint:#daf1cf;--pop:cubic-bezier(.34,1.56,.64,1);--ink:#23301f;--muted:#4f5a4a;--line:#d9dccd;--deep:#2f6b3a;--mine:#cdeabf;--clay:#f2926a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -41,7 +41,7 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .scene{position:relative;width:min(1500px,100%);margin:-18px auto 0;aspect-ratio:2400/1000}
 .scene img{display:block;width:100%;height:100%;pointer-events:none}
-.stage{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 22%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.stage{-webkit-mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .bit{position:absolute;will-change:transform}
 /* 해랑 밑 구름에 지는 옅은 그림자 */
 #foot{left:29%;top:76%;width:13%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#8a6a4a70,transparent);pointer-events:none}
@@ -66,7 +66,8 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 #front{left:25.07%;top:67.22%;width:20.35%;height:15.34%;pointer-events:none}
 #ring.go{animation:ring .55s ease-out}
 @keyframes ring{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.3)}}
-.show{background:linear-gradient(#f6ebe0,var(--mist) 240px);padding:72px 0 110px;overflow:hidden}
+:root{--arch:clamp(34px,6vw,92px)}
+.show{position:relative;z-index:1;margin-top:calc(-1 * var(--arch));border-radius:50% 50% 0 0/var(--arch) var(--arch) 0 0;background:var(--mist);padding:72px 0 110px;overflow:hidden}
 .show .in{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
 .phones{position:relative;height:610px}
 .ph{position:absolute;width:290px;height:540px;background:var(--paper);border:8px solid var(--ink);border-radius:42px;padding:24px 15px;font-size:15px;line-height:1.45;box-shadow:0 24px 40px -18px #35502f66}
@@ -100,7 +101,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 .scene{width:168%;margin:-8px -34% 0}#sun{left:56.18%}.three{gap:16px}.phones{height:665px;max-width:420px;width:100%;margin:0 auto}.ph{width:228px;height:450px;font-size:14px;padding:20px 12px}.ph:first-child{left:0}.ph:last-child{right:0;top:262px;height:375px}}
 /* 기기에서 움직임을 꺼 둔 사람에게는 멈춘 화면과, 직접 켜는 단추를 보입니다 */
 .calm{scroll-behavior:auto}.calm .btn,.calm .btn:active{transition:none;transform:none}.calm.js .pop{opacity:1;animation:none}
-#wake{display:none}.calm #wake{display:block;width:fit-content;margin:0 auto 22px;border:0;background:none;color:var(--deep);font:inherit;font-size:16px;text-decoration:underline;padding:10px 16px;cursor:pointer}
+#wake{display:none}.calm #wake{display:block;width:fit-content;position:absolute;top:6px;left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;border:0;background:none;color:var(--deep);font:inherit;font-size:16px;text-decoration:underline;padding:10px 16px;cursor:pointer}
+.calm .show{padding-top:76px}
 #lock{border:0;border-radius:28px;padding:28px 24px;width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 24px 60px -20px #23301f80;text-align:center}
 #lock::backdrop{background:#23301f66}
 #lock h2{margin:0 0 6px;font-size:21px}
@@ -132,9 +134,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
     <div class="bit drop"></div><div class="bit drop"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div>
     <div class="bit bead"><i></i></div><div class="bit bead"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div>
   </div>
-  <button type="button" id="wake">움직임 켜기</button>
 </div>
-<div class="show"><div class="in">
+<div class="show"><button type="button" id="wake">움직임 켜기</button><div class="in">
   <div>
     <h2>대화는 그대로,<br>약속은 하루가</h2>
     <p>쓰던 메신저와 같은 손동작으로 대화합니다. 대화 속 일정과 답장할 글은 비서 탭에 모입니다.</p>
