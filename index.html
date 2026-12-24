@@ -8,7 +8,7 @@
 <meta name="description" content="대화에서 약속과 할 일을 챙겨 주는 메신저, 하루">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#f1f3e8">
+<meta name="theme-color" content="#d2dbdd">
 <link rel="icon" href="icon.png">
 <style>
 :root{color-scheme:light;--wall:#f1f3e8;--mist:#e3f2d6;--paper:#fffdf6;--card:#fffefa;--peach:#ffe1cf;--butter:#ffeebd;--mint:#daf1cf;--pop:cubic-bezier(.34,1.56,.64,1);--ink:#23301f;--muted:#4f5a4a;--line:#d9dccd;--deep:#2f6b3a;--mine:#cdeabf;--clay:#f2926a}
@@ -34,43 +34,39 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 .btn:active{transform:scale(1.07,.84);transition:transform .09s ease-out}
 .btn.light{background:var(--card);color:var(--ink);box-shadow:inset 0 3px 4px #fff,inset 0 -5px 7px #7a8a6a2e,0 8px 16px -8px #5c6b4b66}
 .btn[aria-disabled=true]{background:#4f7a56}.btn.light[aria-disabled=true]{background:var(--card);color:var(--muted)}
-.hero{background:linear-gradient(var(--wall) 82%,var(--mist));text-align:center;padding-top:104px;overflow:hidden}
+.hero{background:linear-gradient(transparent 78%,#f6ebe0),url(sky-back.webp) top/100% 100% #d2dbdd;text-align:center;padding-top:104px;overflow:hidden}
 .hero .in{position:relative;z-index:1}
 .hero p{font-size:clamp(17px,2vw,20px);margin:14px 0 22px}
 .hero #size{font-size:15px;margin:16px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .scene{position:relative;width:min(1500px,100%);margin:-18px auto 0;aspect-ratio:2400/1000}
 .scene img{display:block;width:100%;height:100%;pointer-events:none}
-.stage{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.stage{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 22%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .bit{position:absolute;will-change:transform}
-/* 외눈이의 그림자: 벽, 바닥, 발밑 세 장이 몸과 함께 움직입니다 */
-.hold{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none}
-#wall{top:0;height:69%}#floor{top:69%;height:8.5%}
-#wall img{position:absolute;left:45.833%;top:47.826%;width:29.167%;height:65.217%;transform-origin:22% 80%;will-change:transform}
-#floor img{position:absolute;left:40%;top:0;width:30.833%;height:100%;transform-origin:35% 45%;will-change:transform}
-#foot{left:44.9%;top:71.1%;width:11.6%;height:5.2%;border-radius:50%;background:radial-gradient(closest-side,#4a4224b0 0 45%,#4a42246b 70%,transparent);pointer-events:none}
-#bubble{left:22.75%;top:26.6%;width:13.958%;height:24.3%;transform-origin:30% 95%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:20%}
+/* 해랑 밑 구름에 지는 옅은 그림자 */
+#foot{left:29%;top:76%;width:13%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#8a6a4a70,transparent);pointer-events:none}
+#bubble{left:21.80%;top:31.00%;width:8.60%;height:17.72%;transform-origin:30% 95%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:20%}
 #bubble:focus-visible{outline:3px solid #ffc94f;outline-offset:4px}
-#cal{left:62.292%;top:39.4%;width:12.5%;height:35%;transform-origin:50% 96%}
-#pal{left:39.5%;top:27.3%;width:21%;height:48%;transform-origin:56% 97%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:45%}
-#eye{left:31.55%;top:13.96%;width:36.9%;height:33.96%}
-#hshade{display:none;position:absolute;left:52.083%;top:33%;width:35.417%;height:50%;pointer-events:none}
-#hshade img{width:100%;height:100%}
-#sun{left:71%;top:-4%;width:17.292%;height:42.2%;transform-origin:50% 95%;padding:0;border:0;background:none;cursor:pointer;border-radius:45%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#cal{left:71.40%;top:65.00%;width:7.60%;height:17.42%;transform-origin:50% 96%}
+#pal{left:26.71%;top:41.24%;width:17.48%;height:37.93%;transform-origin:56% 97%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:45%}
+#eye{left:50.52%;top:22.30%;width:25.78%;height:27.13%}
+#sun{left:56.18%;top:28.95%;width:18.50%;height:46.47%;transform-origin:50% 95%;padding:0;border:0;background:none;cursor:pointer;border-radius:45%;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #sun:focus-visible{outline:3px solid #ffc94f;outline-offset:4px}
-#sun-eye{left:48.916%;top:38.63%;width:16.145%;height:15.88%}
+#sun-eye{left:35.95%;top:36.35%;width:10.61%;height:10.05%}
+#sun-eye img{transform:scale(2.222)}
 #sun.hop{animation:sunhop .5s cubic-bezier(.23,1,.32,1)}
 @keyframes sunhop{0%{transform:scale(1,1)}30%{transform:scale(1.07,.9)}60%{transform:translateY(-6%) scale(.97,1.05)}100%{transform:scale(1,1)}}
 @media (prefers-reduced-motion:reduce){#sun.hop{animation:none}}
-#glint{left:54%;top:15%;width:29%;height:32%;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff 45%,#e6ece0)}
+#glint{left:21.77%;top:23.73%;width:19.35%;height:21.19%;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff 45%,#e6ece0)}
 .bead{left:0;top:0;width:2.7%;aspect-ratio:1;margin:-1.35% 0 0 -1.35%;visibility:hidden}
 .bead i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 17%,#fff6d8 0 13%,transparent 15%),radial-gradient(circle at 22% 70%,#fff6d8 0 11%,transparent 13%),radial-gradient(circle at 78% 70%,#fff6d8 0 11%,transparent 13%),#ffc94f}
 .bead::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffffa6,transparent 38%),radial-gradient(circle at 40% 32%,transparent 45%,#b0660052 100%)}
 .drop{left:0;top:0;width:3%;aspect-ratio:3;margin:-.5% 0 0 -1.5%;border-radius:50%;background:radial-gradient(closest-side,#6b5a2a66,transparent);visibility:hidden}
-#ring{left:70.2%;top:62.4%;width:3.4%;aspect-ratio:1;margin:-1.7% 0 0 -1.7%;border-radius:32%;border:3px solid #ffc94f;opacity:0}
+#ring{left:75.11%;top:74.84%;width:1.6%;aspect-ratio:1;margin:-.8% 0 0 -.8%;border-radius:32%;border:2px solid #ffc94f;opacity:0}
+#front{left:25.07%;top:67.22%;width:20.35%;height:15.34%;pointer-events:none}
 #ring.go{animation:ring .55s ease-out}
 @keyframes ring{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.3)}}
-.show{background:var(--mist);padding:72px 0 110px;overflow:hidden}
+.show{background:linear-gradient(#f6ebe0,var(--mist) 240px);padding:72px 0 110px;overflow:hidden}
 .show .in{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
 .phones{position:relative;height:610px}
 .ph{position:absolute;width:290px;height:540px;background:var(--paper);border:8px solid var(--ink);border-radius:42px;padding:24px 15px;font-size:15px;line-height:1.45;box-shadow:0 24px 40px -18px #35502f66}
@@ -101,7 +97,7 @@ ol{margin:0;padding-left:24px}li{margin-bottom:10px}
 details{border-bottom:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
 @media(max-width:860px){.show .in,.three,.two{grid-template-columns:1fr}section,.show{padding:56px 0}
-.scene{width:168%;margin:-8px -34% 0}#sun{left:61%}.three{gap:16px}.phones{height:665px;max-width:420px;width:100%;margin:0 auto}.ph{width:228px;height:450px;font-size:14px;padding:20px 12px}.ph:first-child{left:0}.ph:last-child{right:0;top:262px;height:375px}}
+.scene{width:168%;margin:-8px -34% 0}#sun{left:56.18%}.three{gap:16px}.phones{height:665px;max-width:420px;width:100%;margin:0 auto}.ph{width:228px;height:450px;font-size:14px;padding:20px 12px}.ph:first-child{left:0}.ph:last-child{right:0;top:262px;height:375px}}
 /* 기기에서 움직임을 꺼 둔 사람에게는 멈춘 화면과, 직접 켜는 단추를 보입니다 */
 .calm{scroll-behavior:auto}.calm .btn,.calm .btn:active{transition:none;transform:none}.calm.js .pop{opacity:1;animation:none}
 #wake{display:none}.calm #wake{display:block;width:fit-content;margin:0 auto 22px;border:0;background:none;color:var(--deep);font:inherit;font-size:16px;text-decoration:underline;padding:10px 16px;cursor:pointer}
@@ -125,16 +121,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
     <p class="muted" id="size" hidden>무료 시험판입니다. 파일은 각각 약 21MB입니다.</p>
   </div>
   <div class="scene" id="scene">
-    <img class="stage" src="stage.webp" width="2400" height="1000" alt="점토 선반 위에서 해랑과 해달이가 웃고 있고, 왼쪽 말풍선에서 나온 구슬이 오른쪽 달력으로 굴러가는 모습">
-    <div class="hold" id="wall"><img src="shade-wall.webp" alt=""></div>
-    <div class="hold" id="floor"><img src="shade-floor.webp" alt=""></div>
+    <img class="stage" src="sky-stage.webp" width="2200" height="917" alt="구름 위에서 해랑과 해달이가 웃고 있고, 말풍선에서 나온 구슬이 구름을 넘어 달력으로 굴러가는 모습">
     <div class="bit" id="foot"></div>
-    <button type="button" class="bit" id="bubble" aria-label="말풍선 눌러 구슬 더 굴리기"><img src="bubble.webp" alt="" draggable="false"></button>
-    <div class="bit" id="cal"><img src="calendar.webp" alt=""></div>
+    <button type="button" class="bit" id="bubble" aria-label="말풍선 눌러 구슬 더 굴리기"><img src="sky-bubble.webp" alt="" draggable="false"></button>
+    <div class="bit" id="cal"><img src="sky-calendar.webp" alt=""></div>
     <div class="bit" id="ring"></div>
-    <button type="button" class="bit" id="pal" aria-label="해랑 눌러 보기"><img src="body.webp" alt="" draggable="false"><span class="bit" id="eye"><img src="eye.webp" alt="" draggable="false"><span class="bit" id="glint"></span></span></button>
-    <div class="hold" id="hshade"><img src="haedal-shade.webp" alt=""></div>
-    <button type="button" class="bit" id="sun" aria-label="해달이 눌러 보기"><img src="haedal-body.webp" alt="" draggable="false"><span class="bit" id="sun-eye"><img src="haedal-eye.webp" alt="" draggable="false"></span></button>
+    <button type="button" class="bit" id="pal" aria-label="해랑 눌러 보기"><img src="sky-haerang.webp" alt="" draggable="false"><span class="bit" id="eye"><img src="sky-haerang-eye.webp" alt="" draggable="false"><span class="bit" id="glint"></span></span></button>
+    <div class="bit" id="front"><img src="sky-front-cloud.webp" alt=""></div>
+    <button type="button" class="bit" id="sun" aria-label="해달이 눌러 보기"><img src="sky-haedal.webp" alt="" draggable="false"><span class="bit" id="sun-eye"><img src="sky-haedal-eye.webp" alt="" draggable="false"></span></button>
     <div class="bit drop"></div><div class="bit drop"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div><div class="bit drop x"></div>
     <div class="bit bead"><i></i></div><div class="bit bead"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div><div class="bit bead x"><i></i></div>
   </div>
@@ -226,20 +220,20 @@ if(new URLSearchParams(location.search).has('app'))ask();
 
 // ───── 외눈이와 구슬 ─────
 let calm=document.documentElement.classList.contains('calm');
-const scene=$('scene'),pal=$('pal'),eye=$('eye'),glint=$('glint'),sun=$('sun'),sunEye=$('sun-eye'),cal=$('cal'),bubble=$('bubble'),wall=$('wall').firstChild,ground=$('floor').firstChild,foot=$('foot');
+const scene=$('scene'),pal=$('pal'),eye=$('eye'),glint=$('glint'),sun=$('sun'),sunEye=$('sun-eye'),cal=$('cal'),bubble=$('bubble'),foot=$('foot');
 const beads=[...scene.querySelectorAll('.bead')].map((el,i)=>({el,spin:el.firstChild,drop:scene.querySelectorAll('.drop')[i],late:i*2.3,done:true,extra:el.classList.contains('x'),start:null}));
-// 그림을 그린 카메라와 같은 셈으로, 선반 위의 자리를 화면의 %로 바꿉니다 (scene/scene-layers.html)
-function spot(x,y,z){const dy=y-2.9,dz=z-15,far=-(dy*1.6+dz*15)/15.0851,up=(dy*15-dz*1.6)/15.0851;return[50+115*x/far,50-276*up/far]}
+// 구름 윗면의 높이(화면 %). 말풍선 아래에서 달력 앞까지 살짝 오르내립니다
+const cloud=x=>81-2.2*Math.sin((x-27)/42*Math.PI*2);
 const R=.17,LAP=4.6,ROLL=3.1,HOP=.55;
 function bead(t){ // 말풍선에서 튀어나와 떨어지고, 통통 튀고, 구르다가, 달력의 날짜로 뛰어듭니다
-  const x=-2.05+3.75*Math.min(t,ROLL)/ROLL;
+  const X0=28.68,X1=69.5,x=X0+(X1-X0)*Math.pow(Math.min(t,ROLL)/ROLL,1.8),at=(px,y)=>[px,cloud(px)-(y-R)*20.13];
   if(t<ROLL){
     let y=1.95+1.4*t-4.5*t*t,b=t-.805;
     if(b>0){y=R;for(const d of[.5,.28,.14]){if(b<d){y=R+4.5*b*(d-b);break}b-=d}}
-    return{p:spot(x,Math.max(y,R),.95),floor:spot(x,0,.95),high:y-R,turn:x/R,size:Math.min(1,t/.18)};
+    return{p:at(x,Math.max(y,R)),floor:[x,cloud(x)+1.4],high:y-R,turn:(x-X0)/2,size:Math.min(1,t/.18)};
   }
-  const k=(t-ROLL)/HOP,a=spot(1.7,R,.95);
-  return k<1?{p:[a[0]+(70.2-a[0])*k,a[1]+(62.4-a[1])*k-44*k*(1-k)],floor:a,high:1+k*3,turn:1.7/R+k*5,size:1-.45*k}:null;
+  const k=(t-ROLL)/HOP,a=at(X1,R);
+  return k<1?{p:[a[0]+(75.11-a[0])*k,a[1]+(74.84-a[1])*k-30*k*(1-k)],floor:[a[0],a[1]+1.4],high:1+k*3,turn:(X1-X0)/2+k*5,size:1-.45*k}:null;
 }
 // 용수철: 눌린 만큼 되돌아오며 조금 출렁입니다
 const spring=(k,c)=>({x:0,v:0,to:0,step(dt){for(let i=0;i<2;i++){this.v+=((this.to-this.x)*k-this.v*c)*dt/2;this.x+=this.v*dt/2}return this.x}});
@@ -268,8 +262,8 @@ function frame(now){
   }
   // 눈: 손이 움직이면 손을, 쉬고 있으면 구슬을 봅니다
   let tx=0,ty=0;
-  if(point&&now-pointAt<2500){tx=point[0]-box.left-W/2;ty=point[1]-(box.top+H*.42)}
-  else if(watch){tx=(watch[0]-50)*W/100;ty=(watch[1]-42)*H/100}
+  if(point&&now-pointAt<2500){tx=point[0]-box.left-W/2;ty=point[1]-(box.top+H*.52)}
+  else if(watch){tx=(watch[0]-50)*W/100;ty=(watch[1]-52)*H/100}
   const far=Math.hypot(tx,ty),pull=Math.min(1,far/(W*.13))/(far||1);gx.to=tx*pull;gy.to=ty*pull;
   const ex=gx.step(dt),ey=gy.step(dt);
   eye.style.transform=`translate3d(${ex*17}%,${ey*13}%,0)`;
@@ -280,11 +274,8 @@ function frame(now){
   if(u<.42)flat=.075*Math.sin(u/.42*Math.PI);else{const a=(u-.42)/.58;hop=4*a*(1-a)*7;flat=-.03*Math.sin(2*Math.PI*a)**2}
   flat=flat*rest+q;
   pal.style.transform=`translate3d(0,${-hop*rest}%,0) rotate(${ex*2}deg) scale(${1+flat*.6},${1-flat})`;
-  // 그림자: 떠오르면 벽 그림자는 올라가고, 바닥 그림자는 흐려지고, 발밑은 작아집니다
+  // 그림자: 떠오르면 해랑 밑 그림자가 작고 옅어집니다
   const up=hop*rest,air=up/7,wide=1+flat*.6;
-  wall.style.transform=`translate3d(${up*.0016*W}px,${-up*.0048*H}px,0) scale(${wide},${1-flat})`;
-  ground.style.transform=`translate3d(${up*.0016*W}px,${-up*.0011*H}px,0) scale(${wide},1)`;
-  ground.style.opacity=1-air*.5;
   foot.style.transform=`scale(${wide*(1-air*.34)})`;foot.style.opacity=1-air*.45;
   const n=nod.step(dt),f=puff.step(dt);
   cal.style.transform=`rotate(${n*9}deg) scale(${1+n*.25},${1-n*.45})`;
