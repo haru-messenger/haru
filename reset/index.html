@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="only light">
-<title>하루 비밀번호 새로 정하기</title>
+<title>하루 비밀번호 다시 정하기</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f3e8;font-family:system-ui,"Malgun Gothic",sans-serif;color:#2b3a2e}
 main{width:min(92vw,380px);background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
@@ -22,14 +22,14 @@ button:disabled{opacity:.5;cursor:default}
 </head>
 <body>
 <main>
-<h1>비밀번호 새로 정하기</h1>
-<p>새 비밀번호를 두 번 적어 주세요. 이 주소는 메일을 받고 30분 안에 한 번만 쓸 수 있습니다.</p>
+<h1>비밀번호 다시 정하기</h1>
+<p>비밀번호를 두 번 적어 주세요. 이 주소는 메일을 받고 30분 안에 한 번만 쓸 수 있습니다.</p>
 <form id="f" autocomplete="off">
-<label for="a">새 비밀번호 (8자 이상)</label>
+<label for="a">비밀번호 (8자 이상)</label>
 <input id="a" type="password" autocomplete="new-password" required minlength="6" maxlength="72">
 <label for="b">한 번 더</label>
 <input id="b" type="password" autocomplete="new-password" required minlength="6" maxlength="72">
-<button id="go" type="submit">비밀번호 바꾸기</button>
+<button id="go" type="submit">비밀번호 다시 정하기</button>
 </form>
 <div id="msg" role="status"></div>
 </main>
@@ -49,8 +49,8 @@ document.getElementById("f").addEventListener("submit", async (e) => {
   try {
     const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, password: a }) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok) { say("바꿨습니다. 하루 앱에서 새 비밀번호로 로그인해 주세요.", "good"); document.getElementById("f").style.display = "none"; return; }
-    if (j.error === "sessions") { say("비밀번호는 바뀌었습니다. 다만 다른 기기의 로그인과 알림은 끊지 못했습니다. 새 비밀번호로 로그인해 주세요. 잃어버린 기기가 있으면 앱에서 메일을 다시 받아 한 번 더 바꿔 주세요.", "err"); document.getElementById("f").style.display = "none"; return; }
+    if (r.ok) { say("다시 정했습니다. 하루 앱에서 이 비밀번호로 로그인해 주세요.", "good"); document.getElementById("f").style.display = "none"; return; }
+    if (j.error === "sessions") { say("비밀번호는 바뀌었습니다. 다만 다른 기기의 로그인과 알림은 끊지 못했습니다. 이 비밀번호로 로그인해 주세요. 잃어버린 기기가 있으면 앱에서 메일을 다시 받아 한 번 더 바꿔 주세요.", "err"); document.getElementById("f").style.display = "none"; return; }
     say(j.error === "expired" ? "링크가 지났거나 이미 썼습니다. 앱에서 메일을 다시 받아 주세요." : j.error === "password" ? "비밀번호를 확인해 주세요. (8자 이상 72바이트 이하)" : "지금은 바꿀 수 없습니다. 잠시 뒤 다시 해 주세요.", "err");
   } catch { say("연결하지 못했습니다. 인터넷을 확인해 주세요.", "err"); }
   go.disabled = false;
