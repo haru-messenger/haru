@@ -45,7 +45,7 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 .bit{position:absolute;will-change:transform}
 /* 해랑 밑 구름에 지는 옅은 그림자 */
 #foot{left:29%;top:76%;width:13%;height:5%;border-radius:50%;background:radial-gradient(closest-side,#8a6a4a70,transparent);pointer-events:none}
-#bubble{left:21.80%;top:31.00%;width:8.60%;height:17.72%;transform-origin:30% 95%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:20%}
+#bubble{left:20.95%;top:29.20%;width:8.60%;height:17.72%;transform-origin:30% 95%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:20%}
 #bubble:focus-visible{outline:3px solid #ffc94f;outline-offset:4px}
 #cal{left:71.40%;top:65.00%;width:7.60%;height:17.42%;transform-origin:50% 96%}
 #pal{left:27.40%;top:41.19%;width:16.6%;height:37.51%;transform-origin:56% 97%;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:45%}
@@ -59,8 +59,7 @@ header a{margin-left:auto;font-size:16px;font-weight:400;padding:10px 0}
 @media (prefers-reduced-motion:reduce){#sun.hop{animation:none}}
 #glint{left:21.77%;top:23.73%;width:19.35%;height:21.19%;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff 45%,#e6ece0)}
 .bead{left:0;top:0;width:2.7%;aspect-ratio:1;margin:-1.35% 0 0 -1.35%;visibility:hidden}
-.bead i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 17%,#fff6d8 0 13%,transparent 15%),radial-gradient(circle at 22% 70%,#fff6d8 0 11%,transparent 13%),radial-gradient(circle at 78% 70%,#fff6d8 0 11%,transparent 13%),#ffc94f}
-.bead::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#ffffffa6,transparent 38%),radial-gradient(circle at 40% 32%,transparent 45%,#b0660052 100%)}
+.bead i{position:absolute;inset:-9%;background:url(sky-pompom.webp) center/100% no-repeat}.bead::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff6d073,transparent 52%)}
 .drop{left:0;top:0;width:3%;aspect-ratio:3;margin:-.5% 0 0 -1.5%;border-radius:50%;background:radial-gradient(closest-side,#6b5a2a66,transparent);visibility:hidden}
 #ring{left:75.11%;top:74.84%;width:1.6%;aspect-ratio:1;margin:-.8% 0 0 -.8%;border-radius:32%;border:2px solid #ffc94f;opacity:0}
 #front{left:25.07%;top:67.22%;width:20.35%;height:15.34%;pointer-events:none}
@@ -125,7 +124,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:15px}
   <div class="scene" id="scene">
     <img class="stage" src="sky-stage.webp" width="2200" height="917" alt="구름 위에서 해랑과 해달이가 웃고 있고, 말풍선에서 나온 구슬이 구름을 넘어 달력으로 굴러가는 모습">
     <div class="bit" id="foot"></div>
-    <button type="button" class="bit" id="bubble" aria-label="말풍선 눌러 구슬 더 굴리기"><img src="sky-bubble.webp" alt="" draggable="false"></button>
+    <button type="button" class="bit" id="bubble" aria-label="말풍선 눌러 구슬 더 굴리기"><img src="sky-bubble-plush.webp" alt="" draggable="false"></button>
     <div class="bit" id="cal"><img src="sky-calendar.webp" alt=""></div>
     <div class="bit" id="ring"></div>
     <button type="button" class="bit" id="pal" aria-label="해랑 눌러 보기"><img src="sky-haerang-round.webp" alt="" draggable="false"><span class="bit" id="eye"><img src="sky-haerang-eye.webp" alt="" draggable="false"><span class="bit" id="glint"></span></span></button>
@@ -243,9 +242,9 @@ const beads=[...scene.querySelectorAll('.bead')].map((el,i)=>({el,spin:el.firstC
 const cloud=x=>81-2.2*Math.sin((x-27)/42*Math.PI*2);
 const R=.17,LAP=4.6,ROLL=3.1,HOP=.55;
 function bead(t){ // 말풍선에서 튀어나와 떨어지고, 통통 튀고, 구르다가, 달력의 날짜로 뛰어듭니다
-  const X0=28.68,X1=69.5,x=X0+(X1-X0)*Math.pow(Math.min(t,ROLL)/ROLL,1.8),at=(px,y)=>[px,cloud(px)-(y-R)*20.13];
+  const X0=27.83,X1=69.5,x=X0+(X1-X0)*Math.pow(Math.min(t,ROLL)/ROLL,1.8),at=(px,y)=>[px,cloud(px)-(y-R)*20.13];
   if(t<ROLL){
-    let y=1.95+1.4*t-4.5*t*t,b=t-.805;
+    let y=2.04+1.4*t-4.5*t*t,b=t-.819;
     if(b>0){y=R;for(const d of[.5,.28,.14]){if(b<d){y=R+4.5*b*(d-b);break}b-=d}}
     return{p:at(x,Math.max(y,R)),floor:[x,cloud(x)+1.4],high:y-R,turn:(x-X0)/2,size:Math.min(1,t/.18)};
   }
