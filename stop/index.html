@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<title>하루 이용 정지</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f1f3e8;font-family:system-ui,"Malgun Gothic",sans-serif;color:#2b3a2e}
+main{width:min(92vw,380px);box-sizing:border-box;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+h1{font-size:20px;margin:0 0 12px}
+p{margin:0 0 12px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#who{font-weight:600}
+button{width:100%;margin-top:10px;padding:14px;border:0;border-radius:12px;background:#3d7a4f;color:#fff;font-size:16px;cursor:pointer}
+button.stop{background:#b3261e}
+button.plain{background:#e6ebe0;color:#2b3a2e}
+button:disabled{opacity:.5;cursor:default}
+[hidden]{display:none}
+#msg{margin-top:14px;font-size:14px;min-height:20px}
+.err{color:#b3261e}.good{color:#2e7d32}
+</style>
+</head>
+<body>
+<main>
+<h1>이용 정지</h1>
+<p id="who"></p>
+<p id="what">확인하는 중입니다.</p>
+<button id="go" hidden></button>
+<button id="back" class="plain" hidden>취소</button>
+<div id="msg" role="status"></div>
+</main>
+<script>
+const API = "https://guxtiqgjzzdlniveeggb.supabase.co/functions/v1/stop-account";
+const token = (location.hash.match(/k=([0-9a-f]{64})/) || [])[1] || "";
+history.replaceState(null, "", location.pathname); // 주소창에서 열쇠를 지웁니다
+const $ = (id) => document.getElementById(id);
+const say = (text, cls) => { $("msg").textContent = text; $("msg").className = cls || ""; };
+let stopped = false, asking = false;
+function draw(j) {
+  if (j) { stopped = j.stopped; $("who").textContent = `${j.name} (${j.handle})`; }
+  $("what").textContent = asking
+    ? (stopped ? "정지를 풀겠습니까? 다시 글을 보내고 친구를 추가할 수 있습니다." : "정말 정지하겠습니까? 글 보내기와 친구 추가가 바로 막힙니다.")
+    : (stopped ? "이용이 정지된 계정입니다." : "지금 이용 중인 계정입니다.");
+  $("go").textContent = stopped ? "정지 풀기" : asking ? "정지하기" : "이용 정지";
+  $("go").className = stopped ? "" : "stop";
+  $("go").hidden = false; $("back").hidden = !asking;
+}
+async function call(act) {
+  $("go").disabled = $("back").disabled = true;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, act }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) { asking = false; draw(j); say(act === "stop" ? "정지했습니다. 이 메일의 주소로 다시 풀 수 있습니다." : act === "free" ? "정지를 풀었습니다." : "", "good"); return; }
+    if (r.status === 404 || r.status === 400) {
+      $("what").textContent = ""; $("go").hidden = $("back").hidden = true;
+      return say("주소가 올바르지 않거나 7일이 지났습니다.", "err");
+    }
+    if (act === "see") $("what").textContent = "";
+    say("지금은 처리할 수 없습니다. 잠시 뒤 다시 해 주십시오.", "err");
+  } catch {
+    if (act === "see") $("what").textContent = "";
+    say("연결하지 못했습니다. 인터넷을 확인해 주십시오.", "err");
+  } finally { $("go").disabled = $("back").disabled = false; }
+}
+$("go").addEventListener("click", () => { say(""); if (!asking) { asking = true; draw(); } else call(stopped ? "free" : "stop"); });
+$("back").addEventListener("click", () => { asking = false; say(""); draw(); });
+if (token) call("see"); else { $("what").textContent = ""; say("주소가 올바르지 않습니다. 메일의 주소를 다시 눌러 주십시오.", "err"); }
+</script>
+</body>
+</html>
